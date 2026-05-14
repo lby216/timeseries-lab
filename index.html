@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timeseries Lab | AR MA ARMA ARIMA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">DATA 461 Interactive Lab</p>
+        <h1>AR / MA / ARMA / ARIMA Model Playground</h1>
+        <p class="subtitle">
+          调参数、重抽 shock、观察 sample path、ACF、PACF、psi weights 和 differencing。
+        </p>
+      </div>
+      <div class="header-actions" aria-label="Global actions">
+        <button id="redrawNoiseBtn" class="icon-button" title="Redraw shocks" aria-label="Redraw shocks">
+          <span aria-hidden="true">↻</span>
+        </button>
+        <button id="randomizeBtn" class="icon-button" title="Randomize parameters" aria-label="Randomize parameters">
+          <span aria-hidden="true">⚙</span>
+        </button>
+        <button id="resetBtn" class="icon-button" title="Reset model" aria-label="Reset model">
+          <span aria-hidden="true">⌂</span>
+        </button>
+        <button id="exportBtn" class="text-button">Export CSV</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="control-panel">
+        <section class="panel-block">
+          <h2>Model</h2>
+          <div id="modelTabs" class="segmented" role="tablist" aria-label="Model type">
+            <button class="active" data-model="AR" role="tab" aria-selected="true">AR</button>
+            <button data-model="MA" role="tab" aria-selected="false">MA</button>
+            <button data-model="ARMA" role="tab" aria-selected="false">ARMA</button>
+            <button data-model="ARIMA" role="tab" aria-selected="false">ARIMA</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <h2>Presets</h2>
+          <select id="presetSelect" class="select-input" aria-label="Preset">
+            <option value="ar-pos">AR(1), phi = 0.9</option>
+            <option value="ar-neg">AR(1), phi = -0.9</option>
+            <option value="ar2-cycle">AR(2), phi1 = 1.5, phi2 = -0.75</option>
+            <option value="ma1">MA(1), theta = 0.5</option>
+            <option value="arma11">ARMA(1,1)</option>
+            <option value="rw">Random walk / ARIMA(0,1,0)</option>
+          </select>
+        </section>
+
+        <section class="panel-block">
+          <h2>Orders</h2>
+          <div id="orderControls" class="control-grid"></div>
+        </section>
+
+        <section class="panel-block">
+          <h2>Parameters</h2>
+          <div id="parameterControls" class="control-grid"></div>
+        </section>
+
+        <section class="panel-block">
+          <h2>Simulation</h2>
+          <div class="control-grid">
+            <label class="field">
+              <span>Sample length <strong id="sampleLengthValue"></strong></span>
+              <input id="sampleLength" type="range" min="60" max="300" step="10" value="150" />
+            </label>
+            <label class="field">
+              <span>Noise σ <strong id="sigmaValue"></strong></span>
+              <input id="sigma" type="range" min="0.2" max="3" step="0.1" value="1" />
+            </label>
+            <label class="field">
+              <span>Seed</span>
+              <input id="seed" type="number" min="1" max="999999" step="1" value="461" />
+            </label>
+            <label class="field">
+              <span>Forecast horizon <strong id="horizonValue"></strong></span>
+              <input id="horizon" type="range" min="1" max="36" step="1" value="12" />
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="status-row" aria-label="Model status">
+          <div id="statusBadges" class="badges"></div>
+          <div id="modelFormula" class="formula"></div>
+        </section>
+
+        <section class="chart-grid">
+          <article class="chart-card large">
+            <div class="chart-head">
+              <h2>Simulated Sample Path</h2>
+              <p id="pathNote"></p>
+            </div>
+            <canvas id="pathCanvas" width="920" height="360"></canvas>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h2>ACF</h2>
+              <p id="acfNote"></p>
+            </div>
+            <canvas id="acfCanvas" width="520" height="300"></canvas>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h2>PACF</h2>
+              <p>sample approximation</p>
+            </div>
+            <canvas id="pacfCanvas" width="520" height="300"></canvas>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h2>ψ Weights</h2>
+              <p id="psiNote"></p>
+            </div>
+            <canvas id="psiCanvas" width="520" height="300"></canvas>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-head">
+              <h2>ARIMA Differencing</h2>
+              <p id="diffNote"></p>
+            </div>
+            <canvas id="diffCanvas" width="520" height="300"></canvas>
+          </article>
+        </section>
+
+        <section class="learning-grid">
+          <article class="lesson">
+            <h2>What to Watch</h2>
+            <div id="intuitionText"></div>
+          </article>
+          <article class="lesson">
+            <h2>Current Numbers</h2>
+            <dl id="numberSummary" class="number-summary"></dl>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Built for lby216/timeseries-lab</span>
+      <span>Static, dependency-free, GitHub Pages ready.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
